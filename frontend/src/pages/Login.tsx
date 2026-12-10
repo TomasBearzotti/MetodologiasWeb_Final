@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { getAuthErrorMessage, signIn, useSession } from "../lib/auth-client";
 import { loginSchema, type LoginFormValues } from "../schemas/auth.schema";
+import { SocialAuthButtons } from "../components/SocialAuthButtons";
 
 interface LocationState {
   from?: { pathname?: string };
@@ -122,6 +123,12 @@ export const Login = () => {
           {isSubmitting ? "Ingresando..." : "Iniciar Sesión"}
         </button>
       </form>
+
+      <SocialAuthButtons
+        callbackURL={from}
+        disabled={isSubmitting}
+        onError={(message) => setServerError(message)}
+      />
 
       <p className="mt-6 text-center text-sm text-slate-600">
         ¿Todavía no tenés cuenta?{" "}
