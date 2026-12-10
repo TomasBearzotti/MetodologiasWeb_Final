@@ -6,7 +6,7 @@ import type { AdminNavItem } from "../types/auth";
 const ADMIN_SECTIONS: AdminNavItem[] = [
   {
     label: "Eventos",
-    to: "/admin/eventos",
+    to: "/admin/events",
     description: "Administración de cartelera y fechas",
   },
   {
