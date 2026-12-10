@@ -64,11 +64,11 @@ _Responsable sugerido: Coordinado entre los 3 en un PR inicial (`chore/setup-bas
 
 - [x] Limpiar el repositorio de clase (eliminar entidades legadas como `students`/`subjects`, conservando `mdClases` e infraestructura base).
 - [x] Verificar conexión a MongoDB Atlas y servidor Express + TypeScript levantando con `/health`.
-- [ ] Configurar Better Auth con persistencia en MongoDB (registro, login, logout y roles `user` por defecto / `admin`).
-- [ ] Verificar middlewares compartidos: `authMiddleware`, `requireRole("admin")` y `validateBody` (Zod).
-- [ ] Verificar en frontend: React Router, Redux Toolkit + RTK Query, rutas protegidas (redirección a `/login` sin sesión; bloqueo a `/admin` para rol `user`).
-- [ ] Implementar vistas de Login y Registro con React Hook Form + Zod (validación de campos vacíos y credenciales inválidas) y Logout con redirección a Home.
-- [ ] Crear componente reutilizable de **Modal de Confirmación** para eliminaciones (botones Cancelar y Confirmar).
+- [x] Configurar Better Auth con persistencia en MongoDB (registro, login, logout y roles `user` por defecto / `admin`).
+- [x] Verificar middlewares compartidos: `authMiddleware`, `requireRole("admin")` y `validateBody` (Zod).
+- [x] Verificar en frontend: React Router, Redux Toolkit + RTK Query, rutas protegidas (redirección a `/login` sin sesión; bloqueo a `/admin` para rol `user`).
+- [x] Implementar vistas de Login y Registro con React Hook Form + Zod (validación de campos vacíos y credenciales inválidas) y Logout con redirección a Home.
+- [x] Crear componente reutilizable de **Modal de Confirmación** para eliminaciones (botones Cancelar y Confirmar).
 - [ ] Dejar `backend/.env.example` completo, crear la rama `dev` desde `main` y avisar al equipo para que saquen sus ramas desde `dev`.
 
 ## 5. Tareas Individuales — Núcleo Obligatorio (Base 4)
@@ -79,20 +79,20 @@ _Rama sugerida: `dev-tomas` (o `feat/tomas-events` → `dev`)_
 
 **Backend:**
 
-- [ ] Crear modelo Mongoose `Event` con sus atributos y tipos (`String`, `Number`, `Date`, `Boolean`).
-- [ ] Crear esquemas Zod para creación y modificación (errores `400` claros).
-- [ ] Implementar controlador y rutas REST: `GET /api/events`, `GET /api/events/:id`, `POST /api/events`, `PUT/PATCH /api/events/:id`, `DELETE /api/events/:id`.
-- [ ] Implementar baja lógica (`isActive: false`) y baja física (borrado definitivo).
-- [ ] Proteger rutas de escritura con `authMiddleware` + `requireRole("admin")` y respetar códigos HTTP (`201`, `400`, `401`, `403`, `404`).
-- [ ] Agregar datos de ejemplo (seed) de eventos para que la cartelera pública nunca esté vacía.
+- [x] Crear modelo Mongoose `Event` con sus atributos y tipos (`String`, `Number`, `Date`, `Boolean`).
+- [x] Crear esquemas Zod para creación y modificación (errores `400` claros).
+- [x] Implementar controlador y rutas REST: `GET /api/events`, `GET /api/events/:id`, `POST /api/events`, `PUT/PATCH /api/events/:id`, `DELETE /api/events/:id`.
+- [x] Implementar baja lógica (`isActive: false`) y baja física (borrado definitivo).
+- [x] Proteger rutas de escritura con `authMiddleware` + `requireRole("admin")` y respetar códigos HTTP (`201`, `400`, `401`, `403`, `404`).
+- [x] Agregar datos de ejemplo (seed) de eventos para que la cartelera pública nunca esté vacía.
 
 **Frontend:**
 
-- [ ] Configurar endpoints de `events` en RTK Query.
-- [ ] Crear vista pública de cartelera de eventos y vista de detalle.
-- [ ] Crear sección de `events` en el panel `/admin` (listado, alta, edición, baja lógica y baja física con modal de confirmación).
-- [ ] Validar formularios de alta/edición con React Hook Form + Zod.
-- [ ] Verificar que los cambios del CRUD impacten inmediatamente en la vista pública.
+- [x] Configurar endpoints de `events` en RTK Query.
+- [x] Crear vista pública de cartelera de eventos y vista de detalle.
+- [x] Crear sección de `events` en el panel `/admin` (listado, alta, edición, baja lógica y baja física con modal de confirmación).
+- [x] Validar formularios de alta/edición con React Hook Form + Zod.
+- [x] Verificar que los cambios del CRUD impacten inmediatamente en la vista pública.
 - [ ] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba (y luego integrar `dev` → `main` con merge commit).
 
 ### Franco — Modelo `artists` (`/api/artists`)
@@ -165,8 +165,8 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 ### 4. Inicio de Sesión con Google — [+1 pt Grupal]
 
-- [ ] Configurar proveedor `google` en Better Auth (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`).
-- [ ] Agregar botón "Continuar con Google" en Login/Registro en frontend.
+- [x] Configurar proveedor `google` en Better Auth (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`).
+- [x] Agregar botón "Continuar con Google" en Login/Registro en frontend.
 - [ ] Configurar URL de callback de producción en Google Cloud Console y verificar en entorno desplegado.
 
 ### 5. Panel de Administración de Sesiones y Permisos — [+1 pt Grupal]
