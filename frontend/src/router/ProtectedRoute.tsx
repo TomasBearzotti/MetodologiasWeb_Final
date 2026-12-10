@@ -8,12 +8,18 @@ interface ProtectedRouteProps {
 }
 
 export const ProtectedRoute = ({ roles, redirectTo = "/" }: ProtectedRouteProps) => {
-  // isPending reemplaza al viejo `checking`: true hasta que responde /api/auth/get-session.
   const { data: session, isPending } = useSession();
   const location = useLocation();
 
   if (isPending) {
-    return <p className="text-slate-500">Verificando sesion...</p>;
+    return (
+      <div
+        role="status"
+        className="flex min-h-40 items-center justify-center rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm"
+      >
+        Verificando sesión...
+      </div>
+    );
   }
 
   if (!session) {
