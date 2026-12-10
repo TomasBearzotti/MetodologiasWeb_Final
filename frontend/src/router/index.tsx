@@ -1,9 +1,17 @@
 // Arbol de rutas centralizado (data router).
-// Las rutas privadas y por rol pueden reactivarse envolviendolas con <ProtectedRoute />.
-import { createBrowserRouter } from "react-router";
+// Rutas publicas (/, /events/:id, /login, /register) y panel administrativo protegido por sesion y rol (/admin/*).
+import { createBrowserRouter, Navigate } from "react-router";
 import { Layout } from "../layouts/Layout";
+import { AdminLayout } from "../layouts/AdminLayout";
+import { ProtectedRoute } from "./ProtectedRoute";
 import { Home } from "../pages/Home";
+import { EventDetail } from "../pages/EventDetail";
+import { Login } from "../pages/Login";
+import { Register } from "../pages/Register";
 import { NotFound } from "../pages/NotFound";
+import { AdminEvents } from "../pages/admin/AdminEvents";
+import { AdminArtists } from "../pages/admin/AdminArtists";
+import { AdminVenues } from "../pages/admin/AdminVenues";
 
 export const router = createBrowserRouter([
   {
@@ -11,6 +19,26 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Home /> },
+      { path: "events/:id", element: <EventDetail /> },
+      { path: "login", element: <Login /> },
+      { path: "register", element: <Register /> },
+      {
+        element: <ProtectedRoute roles={["admin"]} redirectTo="/" />,
+        children: [
+          {
+            path: "admin",
+            element: <AdminLayout />,
+            children: [
+              { index: true, element: <Navigate to="/admin/events" replace /> },
+              { path: "events", element: <AdminEvents /> },
+              { path: "eventos", element: <Navigate to="/admin/events" replace /> },
+              { path: "artistas", element: <AdminArtists /> },
+              { path: "recintos", element: <AdminVenues /> },
+              { path: "*", element: <NotFound /> },
+            ],
+          },
+        ],
+      },
       { path: "*", element: <NotFound /> },
     ],
   },

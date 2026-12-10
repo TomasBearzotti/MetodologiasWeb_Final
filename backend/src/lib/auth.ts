@@ -23,13 +23,25 @@ function createAuth() {
       enabled: true,
     },
     socialProviders: {
-      github: {
-        clientId: requireEnv("GITHUB_CLIENT_ID"),
-        clientSecret: requireEnv("GITHUB_CLIENT_SECRET"),
-      },
+      ...(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET
+        ? {
+            github: {
+              clientId: process.env.GITHUB_CLIENT_ID,
+              clientSecret: process.env.GITHUB_CLIENT_SECRET,
+            },
+          }
+        : {}),
+      ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+        ? {
+            google: {
+              clientId: process.env.GOOGLE_CLIENT_ID,
+              clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+            },
+          }
+        : {}),
     },
     account: {
-      accountLinking: { trustedProviders: ["github"] },
+      accountLinking: { trustedProviders: ["github", "google"] },
     },
     plugins: [admin()],
   });
