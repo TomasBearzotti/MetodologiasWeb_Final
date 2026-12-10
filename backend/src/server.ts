@@ -4,7 +4,7 @@ import "dotenv/config";
 import { toNodeHandler } from "better-auth/node";
 import { getAuth } from "./lib/auth.js";
 import { connectMongoDB } from "./config/db.js";
-import v1Router from "./routes/index.js";
+import apiRouter from "./routes/index.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 
 const app = express();
@@ -26,7 +26,7 @@ if (hasAuthConfig) {
 }
 
 app.use(express.json());
-app.use("/api/v1", v1Router);
+app.use("/api", apiRouter);
 
 if (NODE_ENV === "development") {
   app.get("/", (_req: Request, res: Response) => {
