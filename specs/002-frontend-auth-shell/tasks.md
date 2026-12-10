@@ -116,6 +116,10 @@ description: "Task list for frontend base architecture, authentication, authoriz
 
 - [X] T017 Run `npm run build` and `npm run lint` in `frontend/` and confirm exit code 0 with zero TypeScript or oxlint errors (depends on T016)
 - [X] T018 Verify `mdClases/` integrity (`git status -- mdClases`) and confirm `frontend/` dev server starts cleanly serving `/` without runtime errors (depends on T017)
+- [X] T019 [P] [US1] Create reusable Google & GitHub OAuth buttons component (`signIn.social`) in `frontend/src/components/SocialAuthButtons.tsx` and integrate into `frontend/src/pages/Login.tsx` and `frontend/src/pages/Register.tsx`
+- [X] T020 [P] [US1] Configure Google & GitHub OAuth providers and trusted account linking in `backend/src/lib/auth.ts` and document `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` in `backend/.env.example`
+- [X] T021 [P] Update project title, metadata (`lang="es"`) and custom brand ticket SVG icon in `frontend/index.html` and `frontend/public/favicon.svg`
+- [X] T022 Validate `npm run build` and `npm run lint` in `frontend/` plus `npm run build` in `backend/` with zero errors
 
 ---
 

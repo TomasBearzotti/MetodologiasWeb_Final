@@ -42,7 +42,7 @@ export const Layout = () => {
               onClick={closeMenu}
               className="text-xl font-bold tracking-tight hover:opacity-90"
             >
-              Cartelera
+              EventPass
             </Link>
 
             <nav aria-label="Navegación principal" className="hidden items-center gap-1 md:flex">

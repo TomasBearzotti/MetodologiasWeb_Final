@@ -8,6 +8,8 @@ export default defineConfig({
   // /api va al backend como si fuera el mismo origen: es el mismo truco que el rewrite de Render.
   // Asi la cookie de sesion es first-party y no hace falta CORS.
   server: {
+    port: 5173,
+    strictPort: true,
     proxy: { "/api": "http://localhost:3000" },
   },
 });

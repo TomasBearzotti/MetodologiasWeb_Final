@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, Navigate, useNavigate } from "react-router";
 import { getAuthErrorMessage, signUp, useSession } from "../lib/auth-client";
 import { registerSchema, type RegisterFormValues } from "../schemas/auth.schema";
+import { SocialAuthButtons } from "../components/SocialAuthButtons";
 
 export const Register = () => {
   const { data: session, isPending } = useSession();
@@ -160,6 +161,12 @@ export const Register = () => {
           {isSubmitting ? "Creando cuenta..." : "Registrarse"}
         </button>
       </form>
+
+      <SocialAuthButtons
+        callbackURL="/"
+        disabled={isSubmitting}
+        onError={(message) => setServerError(message)}
+      />
 
       <p className="mt-6 text-center text-sm text-slate-600">
         ¿Ya tenés una cuenta?{" "}
