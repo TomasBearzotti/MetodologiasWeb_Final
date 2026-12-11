@@ -19,6 +19,11 @@ const ADMIN_SECTIONS: AdminNavItem[] = [
     to: "/admin/recintos",
     description: "Espacios, sedes y capacidades",
   },
+  {
+    label: "Usuarios",
+    to: "/admin/usuarios",
+    description: "Roles y sesiones activas",
+  },
 ];
 
 export const AdminLayout = () => {

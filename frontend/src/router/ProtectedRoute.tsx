@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Navigate, Outlet, useLocation } from "react-router";
 import { useSession } from "../lib/auth-client";
 import type { UserRole } from "../types/auth";
@@ -8,8 +9,14 @@ interface ProtectedRouteProps {
 }
 
 export const ProtectedRoute = ({ roles, redirectTo = "/" }: ProtectedRouteProps) => {
-  const { data: session, isPending } = useSession();
+  const { data: session, isPending, refetch } = useSession();
   const location = useLocation();
+
+  // Revalida la sesion contra el servidor al cambiar de ruta protegida:
+  // si la sesion fue revocada en DB (o desde otro dispositivo), expulsa al usuario al navegar.
+  useEffect(() => {
+    void refetch();
+  }, [location.pathname, refetch]);
 
   if (isPending) {
     return (

@@ -171,9 +171,9 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 ### 5. Panel de Administración de Sesiones y Permisos — [+1 pt Grupal]
 
-- [ ] Listar usuarios registrados en `/admin/usuarios` (o `/admin/sesiones`).
-- [ ] Permitir cambiar roles entre `user` y `admin` (evitando que el admin se quite el rol a sí mismo).
-- [ ] Permitir consultar y revocar sesiones activas.
+- [x] Listar usuarios registrados en `/admin/usuarios` (o `/admin/sesiones`).
+- [x] Permitir cambiar roles entre `user` y `admin` (evitando que el admin se quite el rol a sí mismo).
+- [x] Permitir consultar y revocar sesiones activas.
 
 ### 6. Agente LLM Integrado — [+1 pt Grupal]
 

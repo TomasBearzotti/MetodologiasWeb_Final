@@ -12,6 +12,7 @@ import { NotFound } from "../pages/NotFound";
 import { AdminEvents } from "../pages/admin/AdminEvents";
 import { AdminArtists } from "../pages/admin/AdminArtists";
 import { AdminVenues } from "../pages/admin/AdminVenues";
+import { AdminUsers } from "../pages/admin/AdminUsers";
 
 export const router = createBrowserRouter([
   {
@@ -34,6 +35,8 @@ export const router = createBrowserRouter([
               { path: "eventos", element: <Navigate to="/admin/events" replace /> },
               { path: "artistas", element: <AdminArtists /> },
               { path: "recintos", element: <AdminVenues /> },
+              { path: "usuarios", element: <AdminUsers /> },
+              { path: "sesiones", element: <Navigate to="/admin/usuarios" replace /> },
               { path: "*", element: <NotFound /> },
             ],
           },

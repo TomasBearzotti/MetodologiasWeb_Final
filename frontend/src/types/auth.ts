@@ -6,3 +6,21 @@ export interface AdminNavItem {
   to: string;
   description: string;
 }
+
+export interface ManagedUser {
+  id: string;
+  name: string;
+  email: string;
+  role?: string | null;
+  createdAt: Date | string;
+}
+
+export interface UserSessionItem {
+  id: string;
+  token: string;
+  userId: string;
+  ipAddress?: string | null;
+  userAgent?: string | null;
+  createdAt: Date | string;
+  expiresAt: Date | string;
+}
