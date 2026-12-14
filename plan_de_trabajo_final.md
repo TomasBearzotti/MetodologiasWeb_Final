@@ -184,10 +184,10 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 ### Despliegue en la Nube
 
-- [ ] Desplegar Backend en la nube (Render / Railway / etc.) conectado a MongoDB Atlas.
-- [ ] Desplegar Frontend en la nube (Render Static Site / Vercel) con rewrites `/api/*` al backend y `/* -> /index.html`.
-- [ ] Cargar datos de ejemplo (seeds) en producción para los 3 modelos (`events`, `artists`, `venues`).
-- [ ] Crear los 2 usuarios de prueba en producción: uno `admin` y uno `user`.
+- [x] Desplegar Backend en la nube conectado a MongoDB Atlas. https://metodologiasweb-final.onrender.com/health
+- [x] Desplegar Frontend en la nube con rewrites `/api/*` al backend y `/* -> /index.html`. https://eventpass.zotti.com.ar
+- [x] Cargar datos de ejemplo (seeds) en producción para los 3 modelos (`events`, `artists`, `venues`).
+- [x] Crear los 2 usuarios de prueba en producción: uno `admin` y uno `user`.
 
 ### README.md Profesional
 
@@ -218,4 +218,3 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 ### Preparación para el Coloquio
 
 - [ ] **Franco:** Preparar explicación end-to-end de `artists` y repasar `events`/`venues`.
-
