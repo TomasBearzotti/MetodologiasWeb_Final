@@ -8,6 +8,7 @@ import apiRouter from "./routes/index.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT: number = Number(process.env.PORT) || 3000;
 type Environment = "development" | "test" | "production";
 const NODE_ENV: Environment = (process.env.NODE_ENV as Environment) ?? "development";
