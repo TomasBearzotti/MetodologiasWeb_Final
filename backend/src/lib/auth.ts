@@ -15,9 +15,15 @@ function requireEnv(name: string): string {
 
 function createAuth() {
   const client = new MongoClient(requireEnv("MONGODB_URI"));
+  const trustedOrigins = process.env.BETTER_AUTH_TRUSTED_ORIGINS
+    ? process.env.BETTER_AUTH_TRUSTED_ORIGINS.split(",")
+        .map((origin) => origin.trim())
+        .filter(Boolean)
+    : undefined;
 
   return betterAuth({
     baseURL: requireEnv("BETTER_AUTH_URL"),
+    ...(trustedOrigins && trustedOrigins.length > 0 ? { trustedOrigins } : {}),
     database: mongodbAdapter(client.db(), { client }),
     emailAndPassword: {
       enabled: true,
