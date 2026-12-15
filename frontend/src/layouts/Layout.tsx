@@ -50,6 +50,9 @@ export const Layout = () => {
               <NavLink to="/" end className={navLinkClass}>
                 Inicio
               </NavLink>
+              <NavLink to="/artists" className={navLinkClass}>
+                Artistas
+              </NavLink>
               {isAdmin && (
                 <NavLink to="/admin" className={navLinkClass}>
                   Panel Admin
@@ -131,6 +134,9 @@ export const Layout = () => {
             <div className="flex flex-col gap-1">
               <NavLink to="/" end onClick={closeMenu} className={navLinkClass}>
                 Inicio / Cartelera
+              </NavLink>
+              <NavLink to="/artists" onClick={closeMenu} className={navLinkClass}>
+                Artistas
               </NavLink>
               {isAdmin && (
                 <NavLink to="/admin" onClick={closeMenu} className={navLinkClass}>
