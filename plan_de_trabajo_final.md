@@ -177,8 +177,10 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 ### 6. Agente LLM Integrado — [+1 pt Grupal]
 
-- [ ] Implementar agente en backend (ej. LangChain) con _tools_ que consulten `events`, `artists` y `venues` en MongoDB.
-- [ ] Crear interfaz conversacional (chat) en el frontend conectada al agente.
+- [x] Configurar agente base en backend (LangChain + endpoint `POST /api/agent/chat`) e interfaz conversacional (chat) en frontend.
+- [x] **Tomás:** Implementar _tools_ de consulta para `events` (`events.tools.ts`) e integrar el flujo completo con el chat (PR propio).
+- [ ] **Franco:** Implementar _tools_ de consulta para `artists` (`artists.tools.ts`) y registrarlas en el agente (PR propio).
+- [ ] **Luca:** Implementar _tools_ de consulta para `venues` (`venues.tools.ts`) y registrarlas en el agente (PR propio).
 
 ## 7. Despliegue, Documentación y Entrega Final
 
