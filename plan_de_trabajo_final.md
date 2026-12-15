@@ -115,7 +115,7 @@ _Rama sugerida: `dev-franco` (o `feat/franco-artists` → `dev`)_
 - [x] Crear sección de `artists` en el panel `/admin` (listado, alta, edición, baja lógica y baja física con modal de confirmación).
 - [x] Validar formularios de alta/edición con React Hook Form + Zod.
 - [x] Verificar que los cambios del CRUD impacten inmediatamente en la vista pública.
-- [ ] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba.
+- [x] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba.
 
 ### Luca — Modelo `venues` (`/api/venues`)
 
@@ -215,8 +215,4 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 - **Para:** `tomas.ariaskarle@uai.edu.ar`
 - **CC:** `tomas.arias2001@gmail.com`
 - **Asunto:** `TP Final MDW TM - <Apellido y nombre de Tomás, Franco y Luca>`
-- [ ] Incluir en el cuerpo: nombres y apellidos, link al repo, URL del frontend desplegado, credenciales de prueba (`admin` y `user`), y detalle del modelo + opcionales implementados por cada integrante.
-
-### Preparación para el Coloquio
-
-- [ ] **Franco:** Preparar explicación end-to-end de `artists` y repasar `events`/`venues`.
+- Incluir en el cuerpo: nombres y apellidos, link al repo, URL del frontend desplegado, credenciales de prueba (`admin` y `user`), y detalle del modelo + opcionales implementados por cada integrante.
