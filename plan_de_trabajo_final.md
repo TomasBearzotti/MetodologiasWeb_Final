@@ -145,7 +145,7 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 ### 1. Paginación (`?page=&limit=`) — [+1 pt Individual]
 
-- [ ] **Tomás:** Paginación en backend y frontend para `events` (PR propio).
+- [x] **Tomás:** Paginación en backend y frontend para `events` (PR propio).
 - [ ] **Franco:** Paginación en backend y frontend para `artists` (PR propio).
 - [ ] **Luca:** Paginación en backend y frontend para `venues` (PR propio).
 

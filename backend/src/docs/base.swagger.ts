@@ -75,12 +75,12 @@ export const baseSwagger: Swagger2Document = {
     },
     PaginationMeta: {
       type: "object",
-      required: ["total", "page", "limit", "totalPages"],
+      required: ["total", "page", "limit", "totalPages", "hasNextPage", "hasPrevPage"],
       properties: {
         total: {
           type: "integer",
           minimum: 0,
-          example: 42,
+          example: 22,
           description: "Cantidad total de registros que cumplen el filtro",
         },
         page: {
@@ -92,14 +92,25 @@ export const baseSwagger: Swagger2Document = {
         limit: {
           type: "integer",
           minimum: 1,
-          example: 10,
+          maximum: 50,
+          example: 6,
           description: "Cantidad máxima de registros por página",
         },
         totalPages: {
           type: "integer",
           minimum: 0,
-          example: 5,
+          example: 4,
           description: "Cantidad total de páginas disponibles",
+        },
+        hasNextPage: {
+          type: "boolean",
+          example: true,
+          description: "Indica si existe una página siguiente",
+        },
+        hasPrevPage: {
+          type: "boolean",
+          example: false,
+          description: "Indica si existe una página anterior",
         },
       },
     },

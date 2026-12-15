@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ConfirmModal } from "../../components/ConfirmModal";
+import { ListControlsBar } from "../../components/ListControlsBar";
+import { Pagination } from "../../components/Pagination";
 import { EventForm } from "../../components/admin/EventForm";
+import { useDebouncedValue } from "../../hooks/useDebouncedValue";
 import { getErrorMessage } from "../../lib/api";
 import { formatEventDate, formatPrice } from "../../lib/format";
 import {
@@ -18,13 +21,37 @@ interface PendingDelete {
 }
 
 export const AdminEvents = () => {
-  const {
-    data: events = [],
-    isLoading,
-    isError,
-    error,
-    refetch,
-  } = useGetEventsQuery({ includeInactive: true });
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(6);
+  const [searchInput, setSearchInput] = useState("");
+  const debouncedSearch = useDebouncedValue(searchInput, 300);
+
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetEventsQuery({
+    page,
+    limit,
+    includeInactive: true,
+    search: debouncedSearch || undefined,
+  });
+
+  const events = data?.data ?? [];
+  const pagination = data?.pagination;
+  const hasActiveSearch = debouncedSearch.trim().length > 0;
+
+  useEffect(() => {
+    if (pagination && pagination.totalPages > 0 && page > pagination.totalPages) {
+      setPage(pagination.totalPages);
+    }
+  }, [pagination, page]);
+
+  const handleLimitChange = (newLimit: number) => {
+    setLimit(newLimit);
+    setPage(1);
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchInput(value);
+    setPage(1);
+  };
 
   const [createEvent, { isLoading: isCreating }] = useCreateEventMutation();
   const [updateEvent, { isLoading: isUpdating }] = useUpdateEventMutation();
@@ -138,6 +165,17 @@ export const AdminEvents = () => {
         />
       )}
 
+      <ListControlsBar
+        searchValue={searchInput}
+        onSearchChange={handleSearchChange}
+        searchPlaceholder="Buscar eventos por título o descripción..."
+        searchAriaLabel="Buscar eventos en administración"
+        pagination={pagination}
+        onPageChange={setPage}
+        onLimitChange={handleLimitChange}
+        isFetching={isFetching}
+      />
+
       {isLoading && (
         <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600 shadow-sm">
           Cargando eventos...
@@ -163,17 +201,42 @@ export const AdminEvents = () => {
 
       {!isLoading && !isError && events.length === 0 && (
         <div className="rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-          <p className="font-medium text-slate-900">No hay eventos registrados todavía.</p>
-          <p className="mt-1 text-sm text-slate-600">
-            Creá el primero usando el botón &quot;+ Nuevo Evento&quot;.
-          </p>
+          {hasActiveSearch ? (
+            <>
+              <p className="font-medium text-slate-900">
+                No se encontraron eventos para &ldquo;{debouncedSearch.trim()}&rdquo;.
+              </p>
+              <p className="mt-1 text-sm text-slate-600">
+                Probá con otro término o limpiá la búsqueda.
+              </p>
+              <button
+                type="button"
+                onClick={() => handleSearchChange("")}
+                className="mt-4 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+              >
+                Limpiar búsqueda
+              </button>
+            </>
+          ) : (
+            <>
+              <p className="font-medium text-slate-900">No hay eventos registrados todavía.</p>
+              <p className="mt-1 text-sm text-slate-600">
+                Creá el primero usando el botón &quot;+ Nuevo Evento&quot;.
+              </p>
+            </>
+          )}
         </div>
       )}
 
       {!isLoading && !isError && events.length > 0 && (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
+        <div className="space-y-4">
+          <div
+            className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-opacity ${
+              isFetching ? "opacity-60" : "opacity-100"
+            }`}
+          >
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
               <thead className="bg-slate-50 text-xs font-semibold tracking-wider text-slate-600 uppercase">
                 <tr>
                   <th className="px-4 py-3">Evento</th>
@@ -262,6 +325,16 @@ export const AdminEvents = () => {
             </table>
           </div>
         </div>
+
+        {pagination && (
+          <Pagination
+            pagination={pagination}
+            onPageChange={setPage}
+            onLimitChange={handleLimitChange}
+            isFetching={isFetching}
+          />
+        )}
+      </div>
       )}
 
       <ConfirmModal
