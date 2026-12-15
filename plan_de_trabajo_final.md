@@ -101,20 +101,20 @@ _Rama sugerida: `dev-franco` (o `feat/franco-artists` → `dev`)_
 
 **Backend:**
 
-- [ ] Crear modelo Mongoose `Artist` con sus atributos y tipos (`String`, `Number`, `Date`, `Boolean`).
-- [ ] Crear esquemas Zod para creación y modificación (errores `400` claros).
-- [ ] Implementar controlador y rutas REST: `GET /api/artists`, `GET /api/artists/:id`, `POST /api/artists`, `PUT/PATCH /api/artists/:id`, `DELETE /api/artists/:id`.
-- [ ] Implementar baja lógica (`isActive: false`) y baja física (borrado definitivo).
-- [ ] Proteger rutas de escritura con `authMiddleware` + `requireRole("admin")` y respetar códigos HTTP (`201`, `400`, `401`, `403`, `404`).
-- [ ] Agregar datos de ejemplo (seed) de artistas para que la cartelera pública nunca esté vacía.
+- [x] Crear modelo Mongoose `Artist` con sus atributos y tipos (`String`, `Number`, `Date`, `Boolean`).
+- [x] Crear esquemas Zod para creación y modificación (errores `400` claros).
+- [x] Implementar controlador y rutas REST: `GET /api/artists`, `GET /api/artists/:id`, `POST /api/artists`, `PUT/PATCH /api/artists/:id`, `DELETE /api/artists/:id`.
+- [x] Implementar baja lógica (`isActive: false`) y baja física (borrado definitivo).
+- [x] Proteger rutas de escritura con `authMiddleware` + `requireRole("admin")` y respetar códigos HTTP (`201`, `400`, `401`, `403`, `404`).
+- [x] Agregar datos de ejemplo (seed) de artistas para que la cartelera pública nunca esté vacía.
 
 **Frontend:**
 
-- [ ] Configurar endpoints de `artists` en RTK Query.
-- [ ] Crear vista pública de listado de artistas y vista de detalle.
-- [ ] Crear sección de `artists` en el panel `/admin` (listado, alta, edición, baja lógica y baja física con modal de confirmación).
-- [ ] Validar formularios de alta/edición con React Hook Form + Zod.
-- [ ] Verificar que los cambios del CRUD impacten inmediatamente en la vista pública.
+- [x] Configurar endpoints de `artists` en RTK Query.
+- [x] Crear vista pública de listado de artistas y vista de detalle.
+- [x] Crear sección de `artists` en el panel `/admin` (listado, alta, edición, baja lógica y baja física con modal de confirmación).
+- [x] Validar formularios de alta/edición con React Hook Form + Zod.
+- [x] Verificar que los cambios del CRUD impacten inmediatamente en la vista pública.
 - [ ] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba.
 
 ### Luca — Modelo `venues` (`/api/venues`)
@@ -146,21 +146,21 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 ### 1. Paginación (`?page=&limit=`) — [+1 pt Individual]
 
 - [x] **Tomás:** Paginación en backend y frontend para `events` (PR propio).
-- [ ] **Franco:** Paginación en backend y frontend para `artists` (PR propio).
+- [x] **Franco:** Paginación en backend y frontend para `artists` (PR propio).
 - [ ] **Luca:** Paginación en backend y frontend para `venues` (PR propio).
 
 ### 2. Imágenes en Almacenamiento Externo (S3 / Cloudflare R2) — [+1 pt]
 
 - [x] Configurar bucket en S3 o Cloudflare R2 y endpoint base de subida en backend (persistiendo solo la URL en Mongo).
 - [x] **Tomás:** Integrar subida de `posterUrl` en el formulario de `events` (PR propio).
-- [ ] **Franco:** Integrar subida de `photoUrl` en el formulario de `artists` (PR propio).
+- [x] **Franco:** Integrar subida de `photoUrl` en el formulario de `artists` (PR propio).
 - [ ] **Luca:** Integrar subida de `photoUrl` en el formulario de `venues` (PR propio).
 
 ### 3. API Documentada con Swagger 2.0 (`/api/docs`) — [+1 pt]
 
 - [x] Configurar Swagger 2.0 servido desde el backend en `/api/docs`.
 - [x] **Tomás:** Documentar todos los endpoints de `events` (PR propio).
-- [ ] **Franco:** Documentar todos los endpoints de `artists` (PR propio).
+- [x] **Franco:** Documentar todos los endpoints de `artists` (PR propio).
 - [ ] **Luca:** Documentar todos los endpoints de `venues` (PR propio).
 
 ### 4. Inicio de Sesión con Google — [+1 pt Grupal]
@@ -179,7 +179,7 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 - [x] Configurar agente base en backend (LangChain + endpoint `POST /api/agent/chat`) e interfaz conversacional (chat) en frontend.
 - [x] **Tomás:** Implementar _tools_ de consulta para `events` (`events.tools.ts`) e integrar el flujo completo con el chat (PR propio).
-- [ ] **Franco:** Implementar _tools_ de consulta para `artists` (`artists.tools.ts`) y registrarlas en el agente (PR propio).
+- [x] **Franco:** Implementar _tools_ de consulta para `artists` (`artists.tools.ts`) y registrarlas en el agente (PR propio).
 - [ ] **Luca:** Implementar _tools_ de consulta para `venues` (`venues.tools.ts`) y registrarlas en el agente (PR propio).
 
 ## 7. Despliegue, Documentación y Entrega Final

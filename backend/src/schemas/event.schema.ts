@@ -51,7 +51,7 @@ export const updateEventSchema = z
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;
 
-function createPositiveIntQuerySchema(
+export function createPositiveIntQuerySchema(
   fieldLabel: string,
   defaultValue: number,
   maxValue?: number,
@@ -80,7 +80,7 @@ function createPositiveIntQuerySchema(
   }, numberSchema);
 }
 
-const includeInactiveQuerySchema = z.preprocess((raw) => {
+export const includeInactiveQuerySchema = z.preprocess((raw) => {
   if (raw === undefined) return false;
   if (typeof raw === "boolean") return raw;
   if (typeof raw === "string") {
@@ -91,7 +91,7 @@ const includeInactiveQuerySchema = z.preprocess((raw) => {
   return raw;
 }, z.boolean({ message: 'includeInactive debe ser "true" o "false"' }));
 
-const searchQuerySchema = z.preprocess((raw) => {
+export const searchQuerySchema = z.preprocess((raw) => {
   if (raw === undefined) return undefined;
   if (typeof raw === "string") {
     const trimmed = raw.trim();

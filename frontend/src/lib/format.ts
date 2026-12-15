@@ -31,3 +31,23 @@ export function toDateTimeLocalValue(isoDate?: string): string {
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
+
+// Las fechas sin hora se guardan como medianoche UTC: se muestran en UTC para no correrse un dia.
+const dateOnlyFormatter = new Intl.DateTimeFormat("es-AR", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const numberFormatter = new Intl.NumberFormat("es-AR");
+
+export function formatDateOnly(isoDate: string): string {
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return "Sin fecha";
+  return dateOnlyFormatter.format(parsed);
+}
+
+export function formatNumber(value: number): string {
+  return numberFormatter.format(value);
+}
