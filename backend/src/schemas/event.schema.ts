@@ -50,3 +50,61 @@ export const updateEventSchema = z
 
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;
+
+export function createPositiveIntQuerySchema(
+  fieldLabel: string,
+  defaultValue: number,
+  maxValue?: number,
+) {
+  let numberSchema = z
+    .number({ message: `${fieldLabel} debe ser un número entero válido` })
+    .int(`${fieldLabel} debe ser un número entero`)
+    .min(1, `${fieldLabel} debe ser al menos 1`);
+
+  if (maxValue !== undefined) {
+    numberSchema = numberSchema.max(
+      maxValue,
+      `${fieldLabel} debe ser como máximo ${maxValue}`,
+    );
+  }
+
+  return z.preprocess((raw) => {
+    if (raw === undefined) return defaultValue;
+    if (typeof raw === "number") return raw;
+    if (typeof raw === "string") {
+      const trimmed = raw.trim();
+      if (trimmed === "") return Number.NaN;
+      return Number(trimmed);
+    }
+    return Number.NaN;
+  }, numberSchema);
+}
+
+export const includeInactiveQuerySchema = z.preprocess((raw) => {
+  if (raw === undefined) return false;
+  if (typeof raw === "boolean") return raw;
+  if (typeof raw === "string") {
+    const normalized = raw.trim().toLowerCase();
+    if (normalized === "true") return true;
+    if (normalized === "false") return false;
+  }
+  return raw;
+}, z.boolean({ message: 'includeInactive debe ser "true" o "false"' }));
+
+export const searchQuerySchema = z.preprocess((raw) => {
+  if (raw === undefined) return undefined;
+  if (typeof raw === "string") {
+    const trimmed = raw.trim();
+    return trimmed === "" ? undefined : trimmed;
+  }
+  return raw;
+}, z.string({ message: "search debe ser un texto válido" }).max(100, "search debe tener como máximo 100 caracteres").optional());
+
+export const listEventsQuerySchema = z.object({
+  page: createPositiveIntQuerySchema("page", 1),
+  limit: createPositiveIntQuerySchema("limit", 6, 50),
+  includeInactive: includeInactiveQuerySchema,
+  search: searchQuerySchema,
+});
+
+export type ListEventsQuery = z.infer<typeof listEventsQuerySchema>;

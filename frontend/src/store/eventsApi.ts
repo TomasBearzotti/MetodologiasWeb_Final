@@ -1,20 +1,42 @@
 import { baseApi } from "./api";
-import type { ApiResponse, DeleteMode, Event, EventPayload } from "../types/event";
+import type {
+  ApiResponse,
+  DeleteMode,
+  Event,
+  EventPayload,
+  EventsQueryParams,
+  PaginatedEventsResponse,
+} from "../types/event";
 
 export const eventsApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
-    getEvents: build.query<Event[], { includeInactive?: boolean } | void>({
-      query: (params) => ({
-        url: "/events",
-        method: "GET",
-        params: params?.includeInactive ? { includeInactive: "true" } : undefined,
-      }),
-      transformResponse: (response: ApiResponse<Event[]>) => response.data,
+    getEvents: build.query<PaginatedEventsResponse, EventsQueryParams | void>({
+      query: (params) => {
+        const queryParams: Record<string, string | number> = {};
+        if (params?.page !== undefined) {
+          queryParams.page = params.page;
+        }
+        if (params?.limit !== undefined) {
+          queryParams.limit = params.limit;
+        }
+        if (params?.includeInactive) {
+          queryParams.includeInactive = "true";
+        }
+        if (params?.search && params.search.trim() !== "") {
+          queryParams.search = params.search.trim();
+        }
+
+        return {
+          url: "/events",
+          method: "GET",
+          params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
+        };
+      },
       providesTags: (result) =>
-        result
+        result?.data
           ? [
               { type: "Eventos" as const, id: "LIST" },
-              ...result.map(({ _id }) => ({ type: "Eventos" as const, id: _id })),
+              ...result.data.map(({ _id }) => ({ type: "Eventos" as const, id: _id })),
             ]
           : [{ type: "Eventos" as const, id: "LIST" }],
     }),

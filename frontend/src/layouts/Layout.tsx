@@ -1,6 +1,7 @@
 // Layout general con Navbar responsivo adaptado al estado de sesion y rol.
 import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router";
+import { AgentChatWidget } from "../components/AgentChatWidget";
 import { signOut, useSession } from "../lib/auth-client";
 import { useAppDispatch } from "../store";
 import { baseApi } from "../store/api";
@@ -48,6 +49,9 @@ export const Layout = () => {
             <nav aria-label="Navegación principal" className="hidden items-center gap-1 md:flex">
               <NavLink to="/" end className={navLinkClass}>
                 Inicio
+              </NavLink>
+              <NavLink to="/artists" className={navLinkClass}>
+                Artistas
               </NavLink>
               {isAdmin && (
                 <NavLink to="/admin" className={navLinkClass}>
@@ -131,6 +135,9 @@ export const Layout = () => {
               <NavLink to="/" end onClick={closeMenu} className={navLinkClass}>
                 Inicio / Cartelera
               </NavLink>
+              <NavLink to="/artists" onClick={closeMenu} className={navLinkClass}>
+                Artistas
+              </NavLink>
               {isAdmin && (
                 <NavLink to="/admin" onClick={closeMenu} className={navLinkClass}>
                   Panel Admin
@@ -176,6 +183,8 @@ export const Layout = () => {
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <Outlet />
       </main>
+
+      <AgentChatWidget />
     </div>
   );
 };

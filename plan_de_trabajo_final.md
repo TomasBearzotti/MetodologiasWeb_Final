@@ -69,7 +69,7 @@ _Responsable sugerido: Coordinado entre los 3 en un PR inicial (`chore/setup-bas
 - [x] Verificar en frontend: React Router, Redux Toolkit + RTK Query, rutas protegidas (redirección a `/login` sin sesión; bloqueo a `/admin` para rol `user`).
 - [x] Implementar vistas de Login y Registro con React Hook Form + Zod (validación de campos vacíos y credenciales inválidas) y Logout con redirección a Home.
 - [x] Crear componente reutilizable de **Modal de Confirmación** para eliminaciones (botones Cancelar y Confirmar).
-- [ ] Dejar `backend/.env.example` completo, crear la rama `dev` desde `main` y avisar al equipo para que saquen sus ramas desde `dev`.
+- [x] Dejar `backend/.env.example` completo, crear la rama `dev` desde `main` y avisar al equipo para que saquen sus ramas desde `dev`.
 
 ## 5. Tareas Individuales — Núcleo Obligatorio (Base 4)
 
@@ -93,7 +93,7 @@ _Rama sugerida: `dev-tomas` (o `feat/tomas-events` → `dev`)_
 - [x] Crear sección de `events` en el panel `/admin` (listado, alta, edición, baja lógica y baja física con modal de confirmación).
 - [x] Validar formularios de alta/edición con React Hook Form + Zod.
 - [x] Verificar que los cambios del CRUD impacten inmediatamente en la vista pública.
-- [ ] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba (y luego integrar `dev` → `main` con merge commit).
+- [x] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba (y luego integrar `dev` → `main` con merge commit).
 
 ### Franco — Modelo `artists` (`/api/artists`)
 
@@ -101,21 +101,21 @@ _Rama sugerida: `dev-franco` (o `feat/franco-artists` → `dev`)_
 
 **Backend:**
 
-- [ ] Crear modelo Mongoose `Artist` con sus atributos y tipos (`String`, `Number`, `Date`, `Boolean`).
-- [ ] Crear esquemas Zod para creación y modificación (errores `400` claros).
-- [ ] Implementar controlador y rutas REST: `GET /api/artists`, `GET /api/artists/:id`, `POST /api/artists`, `PUT/PATCH /api/artists/:id`, `DELETE /api/artists/:id`.
-- [ ] Implementar baja lógica (`isActive: false`) y baja física (borrado definitivo).
-- [ ] Proteger rutas de escritura con `authMiddleware` + `requireRole("admin")` y respetar códigos HTTP (`201`, `400`, `401`, `403`, `404`).
-- [ ] Agregar datos de ejemplo (seed) de artistas para que la cartelera pública nunca esté vacía.
+- [x] Crear modelo Mongoose `Artist` con sus atributos y tipos (`String`, `Number`, `Date`, `Boolean`).
+- [x] Crear esquemas Zod para creación y modificación (errores `400` claros).
+- [x] Implementar controlador y rutas REST: `GET /api/artists`, `GET /api/artists/:id`, `POST /api/artists`, `PUT/PATCH /api/artists/:id`, `DELETE /api/artists/:id`.
+- [x] Implementar baja lógica (`isActive: false`) y baja física (borrado definitivo).
+- [x] Proteger rutas de escritura con `authMiddleware` + `requireRole("admin")` y respetar códigos HTTP (`201`, `400`, `401`, `403`, `404`).
+- [x] Agregar datos de ejemplo (seed) de artistas para que la cartelera pública nunca esté vacía.
 
 **Frontend:**
 
-- [ ] Configurar endpoints de `artists` en RTK Query.
-- [ ] Crear vista pública de listado de artistas y vista de detalle.
-- [ ] Crear sección de `artists` en el panel `/admin` (listado, alta, edición, baja lógica y baja física con modal de confirmación).
-- [ ] Validar formularios de alta/edición con React Hook Form + Zod.
-- [ ] Verificar que los cambios del CRUD impacten inmediatamente en la vista pública.
-- [ ] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba.
+- [x] Configurar endpoints de `artists` en RTK Query.
+- [x] Crear vista pública de listado de artistas y vista de detalle.
+- [x] Crear sección de `artists` en el panel `/admin` (listado, alta, edición, baja lógica y baja física con modal de confirmación).
+- [x] Validar formularios de alta/edición con React Hook Form + Zod.
+- [x] Verificar que los cambios del CRUD impacten inmediatamente en la vista pública.
+- [x] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba.
 
 ### Luca — Modelo `venues` (`/api/venues`)
 
@@ -145,49 +145,51 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 ### 1. Paginación (`?page=&limit=`) — [+1 pt Individual]
 
-- [ ] **Tomás:** Paginación en backend y frontend para `events` (PR propio).
-- [ ] **Franco:** Paginación en backend y frontend para `artists` (PR propio).
+- [x] **Tomás:** Paginación en backend y frontend para `events` (PR propio).
+- [x] **Franco:** Paginación en backend y frontend para `artists` (PR propio).
 - [ ] **Luca:** Paginación en backend y frontend para `venues` (PR propio).
 
 ### 2. Imágenes en Almacenamiento Externo (S3 / Cloudflare R2) — [+1 pt]
 
-- [ ] Configurar bucket en S3 o Cloudflare R2 y endpoint base de subida en backend (persistiendo solo la URL en Mongo).
-- [ ] **Tomás:** Integrar subida de `posterUrl` en el formulario de `events` (PR propio).
-- [ ] **Franco:** Integrar subida de `photoUrl` en el formulario de `artists` (PR propio).
+- [x] Configurar bucket en S3 o Cloudflare R2 y endpoint base de subida en backend (persistiendo solo la URL en Mongo).
+- [x] **Tomás:** Integrar subida de `posterUrl` en el formulario de `events` (PR propio).
+- [x] **Franco:** Integrar subida de `photoUrl` en el formulario de `artists` (PR propio).
 - [ ] **Luca:** Integrar subida de `photoUrl` en el formulario de `venues` (PR propio).
 
 ### 3. API Documentada con Swagger 2.0 (`/api/docs`) — [+1 pt]
 
-- [ ] Configurar Swagger 2.0 servido desde el backend en `/api/docs`.
-- [ ] **Tomás:** Documentar todos los endpoints de `events` (PR propio).
-- [ ] **Franco:** Documentar todos los endpoints de `artists` (PR propio).
+- [x] Configurar Swagger 2.0 servido desde el backend en `/api/docs`.
+- [x] **Tomás:** Documentar todos los endpoints de `events` (PR propio).
+- [x] **Franco:** Documentar todos los endpoints de `artists` (PR propio).
 - [ ] **Luca:** Documentar todos los endpoints de `venues` (PR propio).
 
 ### 4. Inicio de Sesión con Google — [+1 pt Grupal]
 
 - [x] Configurar proveedor `google` en Better Auth (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`).
 - [x] Agregar botón "Continuar con Google" en Login/Registro en frontend.
-- [ ] Configurar URL de callback de producción en Google Cloud Console y verificar en entorno desplegado.
+- [x] Configurar URL de callback de producción en Google Cloud Console y verificar en entorno desplegado.
 
 ### 5. Panel de Administración de Sesiones y Permisos — [+1 pt Grupal]
 
-- [ ] Listar usuarios registrados en `/admin/usuarios` (o `/admin/sesiones`).
-- [ ] Permitir cambiar roles entre `user` y `admin` (evitando que el admin se quite el rol a sí mismo).
-- [ ] Permitir consultar y revocar sesiones activas.
+- [x] Listar usuarios registrados en `/admin/usuarios` (o `/admin/sesiones`).
+- [x] Permitir cambiar roles entre `user` y `admin` (evitando que el admin se quite el rol a sí mismo).
+- [x] Permitir consultar y revocar sesiones activas.
 
 ### 6. Agente LLM Integrado — [+1 pt Grupal]
 
-- [ ] Implementar agente en backend (ej. LangChain) con _tools_ que consulten `events`, `artists` y `venues` en MongoDB.
-- [ ] Crear interfaz conversacional (chat) en el frontend conectada al agente.
+- [x] Configurar agente base en backend (LangChain + endpoint `POST /api/agent/chat`) e interfaz conversacional (chat) en frontend.
+- [x] **Tomás:** Implementar _tools_ de consulta para `events` (`events.tools.ts`) e integrar el flujo completo con el chat (PR propio).
+- [x] **Franco:** Implementar _tools_ de consulta para `artists` (`artists.tools.ts`) y registrarlas en el agente (PR propio).
+- [ ] **Luca:** Implementar _tools_ de consulta para `venues` (`venues.tools.ts`) y registrarlas en el agente (PR propio).
 
 ## 7. Despliegue, Documentación y Entrega Final
 
 ### Despliegue en la Nube
 
-- [ ] Desplegar Backend en la nube (Render / Railway / etc.) conectado a MongoDB Atlas.
-- [ ] Desplegar Frontend en la nube (Render Static Site / Vercel) con rewrites `/api/*` al backend y `/* -> /index.html`.
-- [ ] Cargar datos de ejemplo (seeds) en producción para los 3 modelos (`events`, `artists`, `venues`).
-- [ ] Crear los 2 usuarios de prueba en producción: uno `admin` y uno `user`.
+- [x] Desplegar Backend en la nube conectado a MongoDB Atlas. https://metodologiasweb-final.onrender.com/health
+- [x] Desplegar Frontend en la nube con rewrites `/api/*` al backend y `/* -> /index.html`. https://eventpass.zotti.com.ar
+- [x] Cargar datos de ejemplo (seeds) en producción para los 3 modelos (`events`, `artists`, `venues`).
+- [x] Crear los 2 usuarios de prueba en producción: uno `admin` y uno `user`.
 
 ### README.md Profesional
 
@@ -213,9 +215,4 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 - **Para:** `tomas.ariaskarle@uai.edu.ar`
 - **CC:** `tomas.arias2001@gmail.com`
 - **Asunto:** `TP Final MDW TM - <Apellido y nombre de Tomás, Franco y Luca>`
-- [ ] Incluir en el cuerpo: nombres y apellidos, link al repo, URL del frontend desplegado, credenciales de prueba (`admin` y `user`), y detalle del modelo + opcionales implementados por cada integrante.
-
-### Preparación para el Coloquio
-
-- [ ] **Franco:** Preparar explicación end-to-end de `artists` y repasar `events`/`venues`.
-
+- Incluir en el cuerpo: nombres y apellidos, link al repo, URL del frontend desplegado, credenciales de prueba (`admin` y `user`), y detalle del modelo + opcionales implementados por cada integrante.
