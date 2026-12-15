@@ -39,7 +39,7 @@ export interface SwaggerParameter {
   in: "query" | "header" | "path" | "formData" | "body";
   description?: string;
   required?: boolean;
-  type?: "string" | "number" | "integer" | "boolean" | "array";
+  type?: "string" | "number" | "integer" | "boolean" | "array" | "file";
   format?: string;
   default?: unknown;
   enum?: readonly (string | number | boolean)[];

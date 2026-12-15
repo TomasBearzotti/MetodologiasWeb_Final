@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ImageUpload } from "../ImageUpload";
 import { toDateTimeLocalValue } from "../../lib/format";
 import { eventFormSchema, type EventFormValues } from "../../schemas/event.schema";
 import type { Event, EventPayload } from "../../types/event";
@@ -42,16 +43,21 @@ export const EventForm = ({
   onCancel,
 }: EventFormProps) => {
   const isEditing = Boolean(initialEvent);
+  const [isUploadingPoster, setIsUploadingPoster] = useState(false);
 
   const {
     register,
     handleSubmit,
     reset,
+    watch,
+    setValue,
     formState: { errors },
   } = useForm<EventFormValues>({
     resolver: zodResolver(eventFormSchema),
     defaultValues: getDefaultValues(initialEvent),
   });
+
+  const posterUrl = watch("posterUrl") ?? "";
 
   useEffect(() => {
     reset(getDefaultValues(initialEvent));
@@ -157,23 +163,18 @@ export const EventForm = ({
             )}
           </div>
 
-          <div>
-            <label htmlFor="event-poster" className="block text-sm font-medium text-slate-700">
-              URL de póster (opcional)
-            </label>
-            <input
-              id="event-poster"
-              type="url"
-              aria-invalid={Boolean(errors.posterUrl)}
-              {...register("posterUrl")}
-              className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-xs focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none aria-[invalid=true]:border-red-500"
-              placeholder="https://..."
+          <div className="sm:col-span-2">
+            <ImageUpload
+              folder="events"
+              label="Póster del evento (opcional)"
+              value={posterUrl}
+              onChange={(url) =>
+                setValue("posterUrl", url, { shouldValidate: true, shouldDirty: true })
+              }
+              error={errors.posterUrl?.message}
+              disabled={isSubmitting}
+              onUploadingChange={setIsUploadingPoster}
             />
-            {errors.posterUrl && (
-              <p role="alert" className="mt-1 text-xs font-medium text-red-600">
-                {errors.posterUrl.message}
-              </p>
-            )}
           </div>
 
           <div>
@@ -228,14 +229,16 @@ export const EventForm = ({
           </button>
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || isUploadingPoster}
             className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isSubmitting
-              ? "Guardando..."
-              : isEditing
-                ? "Guardar cambios"
-                : "Crear evento"}
+            {isUploadingPoster
+              ? "Esperando imagen..."
+              : isSubmitting
+                ? "Guardando..."
+                : isEditing
+                  ? "Guardar cambios"
+                  : "Crear evento"}
           </button>
         </div>
       </form>

@@ -151,8 +151,8 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 ### 2. Imágenes en Almacenamiento Externo (S3 / Cloudflare R2) — [+1 pt]
 
-- [ ] Configurar bucket en S3 o Cloudflare R2 y endpoint base de subida en backend (persistiendo solo la URL en Mongo).
-- [ ] **Tomás:** Integrar subida de `posterUrl` en el formulario de `events` (PR propio).
+- [x] Configurar bucket en S3 o Cloudflare R2 y endpoint base de subida en backend (persistiendo solo la URL en Mongo).
+- [x] **Tomás:** Integrar subida de `posterUrl` en el formulario de `events` (PR propio).
 - [ ] **Franco:** Integrar subida de `photoUrl` en el formulario de `artists` (PR propio).
 - [ ] **Luca:** Integrar subida de `photoUrl` en el formulario de `venues` (PR propio).
 
@@ -167,7 +167,7 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 - [x] Configurar proveedor `google` en Better Auth (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`).
 - [x] Agregar botón "Continuar con Google" en Login/Registro en frontend.
-- [ ] Configurar URL de callback de producción en Google Cloud Console y verificar en entorno desplegado.
+- [x] Configurar URL de callback de producción en Google Cloud Console y verificar en entorno desplegado.
 
 ### 5. Panel de Administración de Sesiones y Permisos — [+1 pt Grupal]
 

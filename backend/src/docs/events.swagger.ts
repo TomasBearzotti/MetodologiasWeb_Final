@@ -313,7 +313,7 @@ export const eventsSwaggerModule: SwaggerResourceModule = {
         posterUrl: {
           type: "string",
           format: "uri",
-          example: "https://media.eventpass.zotti.com.ar/events/soda-sinfonico.jpg",
+          example: "https://media-eventpass.zotti.com.ar/events/soda-sinfonico.jpg",
           description: "URL pública opcional de la imagen del póster",
         },
         isActive: {
@@ -370,7 +370,7 @@ export const eventsSwaggerModule: SwaggerResourceModule = {
         posterUrl: {
           type: "string",
           format: "uri",
-          example: "https://media.eventpass.zotti.com.ar/events/festival-indie.jpg",
+          example: "https://media-eventpass.zotti.com.ar/events/festival-indie.jpg",
           description: "URL pública válida del póster (opcional)",
         },
         isActive: {
@@ -414,7 +414,7 @@ export const eventsSwaggerModule: SwaggerResourceModule = {
         posterUrl: {
           type: "string",
           format: "uri",
-          example: "https://media.eventpass.zotti.com.ar/events/festival-indie-v2.jpg",
+          example: "https://media-eventpass.zotti.com.ar/events/festival-indie-v2.jpg",
         },
         isActive: {
           type: "boolean",
