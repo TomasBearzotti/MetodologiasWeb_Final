@@ -1,7 +1,11 @@
 import { NextFunction, Request, Response } from "express";
 import mongoose from "mongoose";
 import * as eventsService from "../services/events.service.js";
-import type { CreateEventInput, UpdateEventInput } from "../schemas/event.schema.js";
+import {
+  listEventsQuerySchema,
+  type CreateEventInput,
+  type UpdateEventInput,
+} from "../schemas/event.schema.js";
 
 function extractId(req: Request): string {
   return String(req.params.id ?? "");
@@ -9,9 +13,20 @@ function extractId(req: Request): string {
 
 export async function getEvents(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const includeInactive = req.query.includeInactive === "true";
-    const events = await eventsService.listEvents(includeInactive);
-    res.status(200).json({ success: true, data: events });
+    const parsedQuery = listEventsQuerySchema.safeParse(req.query);
+    if (!parsedQuery.success) {
+      res.status(400).json({
+        success: false,
+        error: {
+          message: "Los parámetros de consulta no son válidos",
+          details: parsedQuery.error.flatten().fieldErrors,
+        },
+      });
+      return;
+    }
+
+    const { data, pagination } = await eventsService.listEvents(parsedQuery.data);
+    res.status(200).json({ success: true, data, pagination });
   } catch (error) {
     next(error);
   }

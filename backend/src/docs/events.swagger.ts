@@ -35,10 +35,10 @@ export const eventsSwaggerModule: SwaggerResourceModule = {
             in: "query",
             type: "integer",
             minimum: 1,
-            maximum: 100,
-            default: 10,
+            maximum: 50,
+            default: 6,
             required: false,
-            description: "Cantidad máxima de eventos por página",
+            description: "Cantidad máxima de eventos por página (1 a 50, por defecto 6)",
           },
           {
             name: "includeInactive",
@@ -47,6 +47,13 @@ export const eventsSwaggerModule: SwaggerResourceModule = {
             default: false,
             required: false,
             description: "Si es `true`, incluye eventos dados de baja lógica (`isActive: false`)",
+          },
+          {
+            name: "search",
+            in: "query",
+            type: "string",
+            required: false,
+            description: "Texto de búsqueda parcial (insensible a mayúsculas) sobre título y descripción",
           },
         ],
         responses: {
@@ -430,7 +437,7 @@ export const eventsSwaggerModule: SwaggerResourceModule = {
     },
     PaginatedEventsResponse: {
       type: "object",
-      required: ["success", "data"],
+      required: ["success", "data", "pagination"],
       properties: {
         success: {
           type: "boolean",
@@ -442,7 +449,7 @@ export const eventsSwaggerModule: SwaggerResourceModule = {
             $ref: "#/definitions/Event",
           },
         },
-        meta: {
+        pagination: {
           $ref: "#/definitions/PaginationMeta",
         },
       },
