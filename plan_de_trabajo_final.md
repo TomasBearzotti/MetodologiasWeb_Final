@@ -158,8 +158,8 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 ### 3. API Documentada con Swagger 2.0 (`/api/docs`) — [+1 pt]
 
-- [ ] Configurar Swagger 2.0 servido desde el backend en `/api/docs`.
-- [ ] **Tomás:** Documentar todos los endpoints de `events` (PR propio).
+- [x] Configurar Swagger 2.0 servido desde el backend en `/api/docs`.
+- [x] **Tomás:** Documentar todos los endpoints de `events` (PR propio).
 - [ ] **Franco:** Documentar todos los endpoints de `artists` (PR propio).
 - [ ] **Luca:** Documentar todos los endpoints de `venues` (PR propio).
 
