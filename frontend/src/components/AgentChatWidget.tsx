@@ -16,6 +16,7 @@ const QUICK_SUGGESTIONS = [
   "¿Qué eventos hay disponibles?",
   "Mostrame eventos baratos (menos de $15.000)",
   "¿Hay algún evento gratis?",
+  "¿Cuáles son los artistas más escuchados?",
 ];
 
 export const AgentChatWidget = () => {
