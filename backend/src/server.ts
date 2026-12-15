@@ -6,6 +6,8 @@ import { getAuth } from "./lib/auth.js";
 import { connectMongoDB } from "./config/db.js";
 import apiRouter from "./routes/index.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
+import swaggerUi from "swagger-ui-express";
+import { swaggerDocument } from "./docs/index.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -26,7 +28,26 @@ if (hasAuthConfig) {
   console.warn("[auth] Better Auth desactivado: faltan MONGODB_URI, BETTER_AUTH_URL o BETTER_AUTH_SECRET en .env");
 }
 
+function healthHandler(_req: Request, res: Response): void {
+  res.json({
+    status: "ok",
+    uptimeSeconds: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+}
+
 app.use(express.json());
+app.get("/api/health", healthHandler);
+app.get("/api/docs.json", (_req: Request, res: Response) => {
+  res.status(200).json(swaggerDocument);
+});
+app.use(
+  "/api/docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerDocument, {
+    customSiteTitle: "EventPass API — Swagger 2.0",
+  }),
+);
 app.use("/api", apiRouter);
 
 if (NODE_ENV === "development") {
@@ -35,13 +56,7 @@ if (NODE_ENV === "development") {
   });
 }
 
-app.get("/health", (_req: Request, res: Response) => {
-  res.json({
-    status: "ok",
-    uptimeSeconds: process.uptime(),
-    timestamp: new Date().toISOString(),
-  });
-});
+app.get("/health", healthHandler);
 
 app.use(errorMiddleware);
 
