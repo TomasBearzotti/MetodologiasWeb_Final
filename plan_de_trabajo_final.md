@@ -69,7 +69,7 @@ _Responsable sugerido: Coordinado entre los 3 en un PR inicial (`chore/setup-bas
 - [x] Verificar en frontend: React Router, Redux Toolkit + RTK Query, rutas protegidas (redirección a `/login` sin sesión; bloqueo a `/admin` para rol `user`).
 - [x] Implementar vistas de Login y Registro con React Hook Form + Zod (validación de campos vacíos y credenciales inválidas) y Logout con redirección a Home.
 - [x] Crear componente reutilizable de **Modal de Confirmación** para eliminaciones (botones Cancelar y Confirmar).
-- [ ] Dejar `backend/.env.example` completo, crear la rama `dev` desde `main` y avisar al equipo para que saquen sus ramas desde `dev`.
+- [x] Dejar `backend/.env.example` completo, crear la rama `dev` desde `main` y avisar al equipo para que saquen sus ramas desde `dev`.
 
 ## 5. Tareas Individuales — Núcleo Obligatorio (Base 4)
 
@@ -93,7 +93,7 @@ _Rama sugerida: `dev-tomas` (o `feat/tomas-events` → `dev`)_
 - [x] Crear sección de `events` en el panel `/admin` (listado, alta, edición, baja lógica y baja física con modal de confirmación).
 - [x] Validar formularios de alta/edición con React Hook Form + Zod.
 - [x] Verificar que los cambios del CRUD impacten inmediatamente en la vista pública.
-- [ ] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba (y luego integrar `dev` → `main` con merge commit).
+- [x] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba (y luego integrar `dev` → `main` con merge commit).
 
 ### Franco — Modelo `artists` (`/api/artists`)
 
