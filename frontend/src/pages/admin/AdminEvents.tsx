@@ -254,12 +254,29 @@ export const AdminEvents = () => {
                     className={event.isActive ? "hover:bg-slate-50/70" : "bg-slate-50/60"}
                   >
                     <td className="px-4 py-3.5">
-                      <Link
-                        to={`/events/${event._id}`}
-                        className="font-semibold text-slate-900 hover:text-brand-600"
-                      >
-                        {event.title}
-                      </Link>
+                      <div className="flex items-center gap-3">
+                        {event.posterUrl ? (
+                          <img
+                            src={event.posterUrl}
+                            alt={`Póster de ${event.title}`}
+                            className="h-10 w-10 shrink-0 rounded-lg border border-slate-200 object-cover"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div
+                            aria-hidden="true"
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-xs font-semibold text-slate-400"
+                          >
+                            IMG
+                          </div>
+                        )}
+                        <Link
+                          to={`/events/${event._id}`}
+                          className="font-semibold text-slate-900 hover:text-brand-600"
+                        >
+                          {event.title}
+                        </Link>
+                      </div>
                     </td>
                     <td className="whitespace-nowrap px-4 py-3.5 text-slate-600">
                       {formatEventDate(event.date)}

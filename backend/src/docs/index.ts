@@ -1,5 +1,6 @@
 import { baseSwagger } from "./base.swagger.js";
 import { eventsSwaggerModule } from "./events.swagger.js";
+import { uploadsSwaggerModule } from "./uploads.swagger.js";
 import type { Swagger2Document, SwaggerResourceModule } from "./swagger.types.js";
 
 /**
@@ -10,6 +11,7 @@ import type { Swagger2Document, SwaggerResourceModule } from "./swagger.types.js
  */
 const resourceModules: SwaggerResourceModule[] = [
   eventsSwaggerModule,
+  uploadsSwaggerModule,
   // artistsSwaggerModule,
   // venuesSwaggerModule,
 ];
