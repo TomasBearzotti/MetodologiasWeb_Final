@@ -1,6 +1,7 @@
 // Layout general con Navbar responsivo adaptado al estado de sesion y rol.
 import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router";
+import { AgentChatWidget } from "../components/AgentChatWidget";
 import { signOut, useSession } from "../lib/auth-client";
 import { useAppDispatch } from "../store";
 import { baseApi } from "../store/api";
@@ -176,6 +177,8 @@ export const Layout = () => {
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <Outlet />
       </main>
+
+      <AgentChatWidget />
     </div>
   );
 };
