@@ -4,6 +4,7 @@ import { connectMongoDB, disconnectMongoDB } from "../src/config/db.js";
 import { getAuth } from "../src/lib/auth.js";
 import { Event } from "../src/models/Event.js";
 import { seedArtists } from "./seed-artists.js";
+import { seedVenues } from "./seed-venues.js";
 
 const SEED_USERS = [
   {
@@ -321,6 +322,7 @@ async function main(): Promise<void> {
   await seedUsers();
   await seedEvents();
   await seedArtists();
+  await seedVenues();
 
   console.log("[seed] Credenciales de prueba:");
   for (const u of SEED_USERS) {
