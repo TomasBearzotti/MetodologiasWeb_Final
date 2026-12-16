@@ -1,6 +1,7 @@
 import type { StructuredToolInterface } from "@langchain/core/tools";
 import { artistsTools } from "./artists.tools.js";
 import { eventsTools } from "./events.tools.js";
+import { venuesTools } from "./venues.tools.js";
 
 /**
  * Registro modular de herramientas de solo lectura para el Agente LLM.
@@ -11,5 +12,5 @@ import { eventsTools } from "./events.tools.js";
 export const tools: StructuredToolInterface[] = [
   ...eventsTools,
   ...artistsTools,
-  // ...venuesTools,
+  ...venuesTools,
 ];
