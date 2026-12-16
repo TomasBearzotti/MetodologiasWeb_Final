@@ -13,10 +13,23 @@ const currencyFormatter = new Intl.NumberFormat("es-AR", {
   maximumFractionDigits: 0,
 });
 
+const venueDateFormatter = new Intl.DateTimeFormat("es-AR", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 export function formatEventDate(isoDate: string): string {
   const parsed = new Date(isoDate);
   if (Number.isNaN(parsed.getTime())) return "Fecha por confirmar";
   return dateFormatter.format(parsed);
+}
+
+export function formatVenueDate(isoDate: string): string {
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return "Fecha por confirmar";
+  return venueDateFormatter.format(parsed);
 }
 
 export function formatPrice(price: number): string {
