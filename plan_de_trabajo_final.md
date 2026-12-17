@@ -137,7 +137,7 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 - [x] Crear sección de `venues` en el panel `/admin` (listado, alta, edición, baja lógica y baja física con modal de confirmación).
 - [x] Validar formularios de alta/edición con React Hook Form + Zod.
 - [x] Verificar que los cambios del CRUD impacten inmediatamente en la vista pública.
-- [ ] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba. PR abierto y pendiente de aprobación e integración.
+- [x] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba.
 
 ## 6. Requisitos Opcionales (Suman +1 punto cada uno — Máximo 10)
 
@@ -186,29 +186,29 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 ### Despliegue en la Nube
 
-- [ ] Desplegar Backend en la nube conectado a MongoDB Atlas. https://metodologiasweb-final.onrender.com/health
-- [ ] Desplegar Frontend en la nube con rewrites `/api/*` al backend y `/* -> /index.html`. https://eventpass.zotti.com.ar
-- [ ] Cargar datos de ejemplo (seeds) en producción para los 3 modelos (`events`, `artists`, `venues`).
-- [ ] Crear los 2 usuarios de prueba en producción: uno `admin` y uno `user`.
+- [x] Desplegar Backend en la nube conectado a MongoDB Atlas. https://metodologiasweb-final.onrender.com/health
+- [x] Desplegar Frontend en la nube con rewrites `/api/*` al backend y `/* -> /index.html`. https://eventpass.zotti.com.ar
+- [x] Cargar datos de ejemplo (seeds) en producción para los 3 modelos (`events`, `artists`, `venues`).
+- [x] Crear los 2 usuarios de prueba en producción: uno `admin` y uno `user`.
 
 ### README.md Profesional
 
-- [ ] Nombre del proyecto y descripción funcional.
-- [ ] Integrantes del grupo y modelo a cargo de cada uno.
-- [ ] Stack tecnológico y breve descripción de la arquitectura.
-- [ ] Requisitos previos e instrucciones de instalación y ejecución local.
-- [ ] Descripción de todas las variables de entorno.
-- [ ] URLs desplegadas y tabla de endpoints / usuarios de prueba.
+- [x] Nombre del proyecto y descripción funcional.
+- [x] Integrantes del grupo y modelo a cargo de cada uno.
+- [x] Stack tecnológico y breve descripción de la arquitectura.
+- [x] Requisitos previos e instrucciones de instalación y ejecución local.
+- [x] Descripción de todas las variables de entorno.
+- [x] URLs desplegadas y tabla de endpoints / usuarios de prueba.
 
 ### Lista de Verificación Previa a la Entrega (Obligatoria)
 
-- [ ] Registro, inicio y cierre de sesión funcionan en producción (incluyendo Google OAuth si se implementó).
-- [ ] Un usuario recién registrado recibe automáticamente el rol `user`.
-- [ ] El usuario `admin` de prueba puede crear, modificar y eliminar (lógica y física con modal) en los 3 modelos y se refleja en la vista pública.
-- [ ] El usuario `user` de prueba recibe `403` al intentar escritura y no puede acceder a `/admin`.
-- [ ] El acceso por URL a `/admin` sin sesión redirige a `/login`.
-- [ ] Todos los cambios entraron por Pull Request con descripción y `dev` → `main` se integró con _merge commit_.
-- [ ] Verificar que `git log --all "*.env"` **no devuelve resultados**.
+- [x] Registro, inicio y cierre de sesión funcionan en producción (incluyendo Google OAuth si se implementó).
+- [x] Un usuario recién registrado recibe automáticamente el rol `user`.
+- [x] El usuario `admin` de prueba puede crear, modificar y eliminar (lógica y física con modal) en los 3 modelos y se refleja en la vista pública.
+- [x] El usuario `user` de prueba recibe `403` al intentar escritura y no puede acceder a `/admin`.
+- [x] El acceso por URL a `/admin` sin sesión redirige a `/login`.
+- [x] Todos los cambios entraron por Pull Request con descripción y `dev` → `main` se integró con _merge commit_.
+- [x] Verificar que `git log --all "*.env"` **no devuelve resultados**.
 
 ### Correo de Entrega (Hasta 1 semana antes de la mesa de examen)
 
