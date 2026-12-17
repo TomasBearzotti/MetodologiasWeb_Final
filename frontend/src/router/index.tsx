@@ -1,5 +1,4 @@
-// Arbol de rutas centralizado (data router).
-// Rutas publicas (/, /events/:id, /artists, /artists/:id, /login, /register) y panel administrativo protegido por sesion y rol (/admin/*).
+﻿// Arbol de rutas centralizado (data router).
 import { createBrowserRouter, Navigate } from "react-router";
 import { Layout } from "../layouts/Layout";
 import { AdminLayout } from "../layouts/AdminLayout";
@@ -8,6 +7,8 @@ import { Home } from "../pages/Home";
 import { EventDetail } from "../pages/EventDetail";
 import { Artists } from "../pages/Artists";
 import { ArtistDetail } from "../pages/ArtistDetail";
+import { Venues } from "../pages/Venues";
+import { VenueDetail } from "../pages/VenueDetail";
 import { Login } from "../pages/Login";
 import { Register } from "../pages/Register";
 import { NotFound } from "../pages/NotFound";
@@ -25,6 +26,8 @@ export const router = createBrowserRouter([
       { path: "events/:id", element: <EventDetail /> },
       { path: "artists", element: <Artists /> },
       { path: "artists/:id", element: <ArtistDetail /> },
+      { path: "venues", element: <Venues /> },
+      { path: "venues/:id", element: <VenueDetail /> },
       { path: "login", element: <Login /> },
       { path: "register", element: <Register /> },
       {

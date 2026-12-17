@@ -123,21 +123,21 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 **Backend:**
 
-- [ ] Crear modelo Mongoose `Venue` con sus atributos y tipos (`String`, `Number`, `Date`, `Boolean`).
-- [ ] Crear esquemas Zod para creación y modificación (errores `400` claros).
-- [ ] Implementar controlador y rutas REST: `GET /api/venues`, `GET /api/venues/:id`, `POST /api/venues`, `PUT/PATCH /api/venues/:id`, `DELETE /api/venues/:id`.
-- [ ] Implementar baja lógica (`isActive: false`) y baja física (borrado definitivo).
-- [ ] Proteger rutas de escritura con `authMiddleware` + `requireRole("admin")` y respetar códigos HTTP (`201`, `400`, `401`, `403`, `404`).
-- [ ] Agregar datos de ejemplo (seed) de recintos/salas para que la vista pública nunca esté vacía.
+- [x] Crear modelo Mongoose `Venue` con sus atributos y tipos (`String`, `Number`, `Date`, `Boolean`).
+- [x] Crear esquemas Zod para creación y modificación (errores `400` claros).
+- [x] Implementar controlador y rutas REST: `GET /api/venues`, `GET /api/venues/:id`, `POST /api/venues`, `PUT/PATCH /api/venues/:id`, `DELETE /api/venues/:id`.
+- [x] Implementar baja lógica (`isActive: false`) y baja física (borrado definitivo).
+- [x] Proteger rutas de escritura con `authMiddleware` + `requireRole("admin")` y respetar códigos HTTP (`201`, `400`, `401`, `403`, `404`).
+- [x] Agregar datos de ejemplo (seed) de recintos/salas para que la vista pública nunca esté vacía.
 
 **Frontend:**
 
-- [ ] Configurar endpoints de `venues` en RTK Query.
-- [ ] Crear vista pública de listado de recintos y vista de detalle.
-- [ ] Crear sección de `venues` en el panel `/admin` (listado, alta, edición, baja lógica y baja física con modal de confirmación).
-- [ ] Validar formularios de alta/edición con React Hook Form + Zod.
-- [ ] Verificar que los cambios del CRUD impacten inmediatamente en la vista pública.
-- [ ] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba.
+- [x] Configurar endpoints de `venues` en RTK Query.
+- [x] Crear vista pública de listado de recintos y vista de detalle.
+- [x] Crear sección de `venues` en el panel `/admin` (listado, alta, edición, baja lógica y baja física con modal de confirmación).
+- [x] Validar formularios de alta/edición con React Hook Form + Zod.
+- [x] Verificar que los cambios del CRUD impacten inmediatamente en la vista pública.
+- [x] Abrir Pull Request propio hacia `dev` con descripción y pasos de prueba.
 
 ## 6. Requisitos Opcionales (Suman +1 punto cada uno — Máximo 10)
 
@@ -147,21 +147,21 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 - [x] **Tomás:** Paginación en backend y frontend para `events` (PR propio).
 - [x] **Franco:** Paginación en backend y frontend para `artists` (PR propio).
-- [ ] **Luca:** Paginación en backend y frontend para `venues` (PR propio).
+- [x] **Luca:** Paginación en backend y frontend para `venues` (PR propio).
 
 ### 2. Imágenes en Almacenamiento Externo (S3 / Cloudflare R2) — [+1 pt]
 
 - [x] Configurar bucket en S3 o Cloudflare R2 y endpoint base de subida en backend (persistiendo solo la URL en Mongo).
 - [x] **Tomás:** Integrar subida de `posterUrl` en el formulario de `events` (PR propio).
 - [x] **Franco:** Integrar subida de `photoUrl` en el formulario de `artists` (PR propio).
-- [ ] **Luca:** Integrar subida de `photoUrl` en el formulario de `venues` (PR propio).
+- [x] **Luca:** Integrar subida de `photoUrl` en el formulario de `venues` (PR propio).
 
 ### 3. API Documentada con Swagger 2.0 (`/api/docs`) — [+1 pt]
 
 - [x] Configurar Swagger 2.0 servido desde el backend en `/api/docs`.
 - [x] **Tomás:** Documentar todos los endpoints de `events` (PR propio).
 - [x] **Franco:** Documentar todos los endpoints de `artists` (PR propio).
-- [ ] **Luca:** Documentar todos los endpoints de `venues` (PR propio).
+- [x] **Luca:** Documentar todos los endpoints de `venues` (PR propio).
 
 ### 4. Inicio de Sesión con Google — [+1 pt Grupal]
 
@@ -180,7 +180,7 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 - [x] Configurar agente base en backend (LangChain + endpoint `POST /api/agent/chat`) e interfaz conversacional (chat) en frontend.
 - [x] **Tomás:** Implementar _tools_ de consulta para `events` (`events.tools.ts`) e integrar el flujo completo con el chat (PR propio).
 - [x] **Franco:** Implementar _tools_ de consulta para `artists` (`artists.tools.ts`) y registrarlas en el agente (PR propio).
-- [ ] **Luca:** Implementar _tools_ de consulta para `venues` (`venues.tools.ts`) y registrarlas en el agente (PR propio).
+- [x] **Luca:** Implementar _tools_ de consulta para `venues` (`venues.tools.ts`) y registrarlas en el agente (PR propio).
 
 ## 7. Despliegue, Documentación y Entrega Final
 
@@ -193,22 +193,22 @@ _Rama sugerida: `dev-luca` (o `feat/luca-venues` → `dev`)_
 
 ### README.md Profesional
 
-- [ ] Nombre del proyecto y descripción funcional.
-- [ ] Integrantes del grupo y modelo a cargo de cada uno.
-- [ ] Stack tecnológico y breve descripción de la arquitectura.
-- [ ] Requisitos previos e instrucciones de instalación y ejecución local.
-- [ ] Descripción de todas las variables de entorno.
-- [ ] URLs desplegadas y tabla de endpoints / usuarios de prueba.
+- [x] Nombre del proyecto y descripción funcional.
+- [x] Integrantes del grupo y modelo a cargo de cada uno.
+- [x] Stack tecnológico y breve descripción de la arquitectura.
+- [x] Requisitos previos e instrucciones de instalación y ejecución local.
+- [x] Descripción de todas las variables de entorno.
+- [x] URLs desplegadas y tabla de endpoints / usuarios de prueba.
 
 ### Lista de Verificación Previa a la Entrega (Obligatoria)
 
-- [ ] Registro, inicio y cierre de sesión funcionan en producción (incluyendo Google OAuth si se implementó).
-- [ ] Un usuario recién registrado recibe automáticamente el rol `user`.
-- [ ] El usuario `admin` de prueba puede crear, modificar y eliminar (lógica y física con modal) en los 3 modelos y se refleja en la vista pública.
-- [ ] El usuario `user` de prueba recibe `403` al intentar escritura y no puede acceder a `/admin`.
-- [ ] El acceso por URL a `/admin` sin sesión redirige a `/login`.
-- [ ] Todos los cambios entraron por Pull Request con descripción y `dev` → `main` se integró con _merge commit_.
-- [ ] Verificar que `git log --all "*.env"` **no devuelve resultados**.
+- [x] Registro, inicio y cierre de sesión funcionan en producción (incluyendo Google OAuth si se implementó).
+- [x] Un usuario recién registrado recibe automáticamente el rol `user`.
+- [x] El usuario `admin` de prueba puede crear, modificar y eliminar (lógica y física con modal) en los 3 modelos y se refleja en la vista pública.
+- [x] El usuario `user` de prueba recibe `403` al intentar escritura y no puede acceder a `/admin`.
+- [x] El acceso por URL a `/admin` sin sesión redirige a `/login`.
+- [x] Todos los cambios entraron por Pull Request con descripción y `dev` → `main` se integró con _merge commit_.
+- [x] Verificar que `git log --all "*.env"` **no devuelve resultados**.
 
 ### Correo de Entrega (Hasta 1 semana antes de la mesa de examen)
 

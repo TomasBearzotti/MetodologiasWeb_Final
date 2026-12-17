@@ -21,6 +21,29 @@ export async function authMiddleware(req: Request, res: Response, next: NextFunc
   }
 }
 
+export async function optionalAuthMiddleware(
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+): Promise<void> {
+  if (
+    !process.env.MONGODB_URI ||
+    !process.env.BETTER_AUTH_URL ||
+    !process.env.BETTER_AUTH_SECRET
+  ) {
+    next();
+    return;
+  }
+
+  try {
+    const session = await getAuth().api.getSession({ headers: fromNodeHeaders(req.headers) });
+    if (session) req.user = session.user;
+    next();
+  } catch (error) {
+    next(error);
+  }
+}
+
 // requireRole: siempre se usa DESPUES de authMiddleware, asume que req.user ya esta seteado.
 export function requireRole(...rolesPermitidos: UserRole[]) {
   return (req: Request, res: Response, next: NextFunction): void => {
