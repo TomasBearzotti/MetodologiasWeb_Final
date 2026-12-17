@@ -7,20 +7,20 @@ import { withoutNulls } from "./without-nulls.js";
 const searchVenuesSchema = z.object({
   query: z
     .string()
-    .nullish()
+    .optional()
     .describe("Texto opcional para buscar por nombre, dirección o ciudad del recinto"),
-  page: z.number().int().min(1).nullish().describe("Página de resultados (por defecto 1)"),
+  page: z.number().int().min(1).optional().describe("Página de resultados (por defecto 1)"),
   limit: z
     .number()
     .int()
     .min(1)
     .max(50)
-    .nullish()
+    .optional()
     .describe("Resultados por página (1 a 50, por defecto 10)"),
 });
 
 const getVenueDetailsSchema = z.object({
-  id: z.string().nullish().describe("ObjectId de MongoDB del recinto que se desea consultar"),
+  id: z.string().optional().describe("ObjectId de MongoDB del recinto que se desea consultar"),
 });
 
 export const searchVenuesTool = tool(
